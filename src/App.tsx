@@ -139,12 +139,10 @@ function Hero() {
         </svg>
       </div>
       <div className="hero-bottom gutter" data-enter>
-        <div>
-          <p>Power for the road.<br />Backup for home.</p>
-          <a className="inline-link" href="#products"><LinkCopy text="Explore products" /><Icon name="down" /></a>
-        </div>
-        <div className="hero-meta">
-          <a href={directions} target="_blank" rel="noreferrer">Chelavoor, Kozhikode <span aria-hidden="true">↗</span></a>
+        <p className="hero-tagline">Power for the road.<br />Backup for home.</p>
+        <a className="inline-link hero-explore" href="#products"><LinkCopy text="Explore products" /><Icon name="down" /></a>
+        <a className="hero-location" href={directions} target="_blank" rel="noreferrer">Chelavoor, Kozhikode <span aria-hidden="true">↗</span></a>
+        <div className="hero-status">
           <HoursStatus />
         </div>
       </div>
