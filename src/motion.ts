@@ -76,6 +76,8 @@ export function useEditorialMotion(rootRef: RefObject<HTMLDivElement | null>) {
         frame = 0
         const height = window.innerHeight
         const scroll = window.scrollY
+        const { scrollHeight, clientHeight } = document.documentElement
+        const scrollRemaining = Math.max(0, scrollHeight - clientHeight - scroll)
         const delta = clamp((scroll - previous) / 24, -2.6, 2.6)
         speed += (delta - speed) * 0.20
         previous = scroll
@@ -90,7 +92,10 @@ export function useEditorialMotion(rootRef: RefObject<HTMLDivElement | null>) {
 
         for (const { element, words } of type) {
           const { top, height: size } = element.getBoundingClientRect()
-          const progress = clamp((height * 0.97 - top) / (height * 0.59 + Math.min(size * 0.3, height * 0.21)))
+          const distance = height * 0.97 - top
+          const revealDistance = height * 0.59 + Math.min(size * 0.3, height * 0.21)
+          const availableDistance = Math.max(1, Math.min(revealDistance, distance + scrollRemaining))
+          const progress = clamp(distance / availableDistance)
           for (const [index, word] of words.entries()) {
             const start = index * 0.70 / Math.max(1, words.length - 1)
             word.style.setProperty('--word', ease(clamp((progress - start) / 0.30)).toFixed(3))

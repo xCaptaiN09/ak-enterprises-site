@@ -97,10 +97,10 @@ function CurrentField({ footer = false }: { footer?: boolean }) {
       <svg viewBox="0 0 1540 700" preserveAspectRatio="none">
         <defs>
           <linearGradient id={`${id}-heat`} x2="0" y2="1">
-            <stop offset="0" stopColor="#d52013" />
-            <stop offset=".39" stopColor="#ff331c" />
-            <stop offset=".78" stopColor="#ff2818" />
-            <stop offset="1" stopColor="#9b110d" />
+            <stop offset="0" stopColor="var(--field-top, #d52013)" />
+            <stop offset=".39" stopColor="var(--field-middle, #ff331c)" />
+            <stop offset=".78" stopColor="var(--field-lower, #ff2818)" />
+            <stop offset="1" stopColor="var(--field-edge, #9b110d)" />
           </linearGradient>
           <filter id={`${id}-blur`} x="-.22" y="-.28" width="1.44" height="1.55">
             <feGaussianBlur stdDeviation="34" />
@@ -108,7 +108,7 @@ function CurrentField({ footer = false }: { footer?: boolean }) {
         </defs>
         <g filter={`url(#${id}-blur)`}>
           <path fill={`url(#${id}-heat)`} d="M-210-250H1780V465C1507 611 1368 456 1235 470C1085 487 1049 616 829 599C599 582 574 432 385 489C236 532 165 663-210 564Z" />
-          <path fill="#ff391d" opacity=".72" d="M-155 332C68 354 137 435 285 416C542 379 600 464 755 504C880 537 1034 452 1191 386C1320 334 1424 439 1707 373V-140H-155Z" />
+          <path fill="var(--field-glow, #ff391d)" opacity=".72" d="M-155 332C68 354 137 435 285 416C542 379 600 464 755 504C880 537 1034 452 1191 386C1320 334 1424 439 1707 373V-140H-155Z" />
         </g>
       </svg>
     </div>
@@ -122,20 +122,16 @@ function Hero() {
       <CurrentField />
       <h1 id="hero-title" className="sr-only">AK Enterprises</h1>
       <div className="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 1520 575" preserveAspectRatio="xMidYMin meet" className="hero-lettering">
+        <svg viewBox="0 0 1520 575" preserveAspectRatio="none" className="hero-lettering">
           <defs>
-            <linearGradient id={gradient} x1="0" x2=".15" y1="0" y2="1">
-              <stop stopColor="#fff4e8" stopOpacity=".94" />
-              <stop offset=".38" stopColor="#ffbc9b" stopOpacity=".76" />
-              <stop offset=".76" stopColor="#ed513a" stopOpacity=".57" />
-              <stop offset="1" stopColor="#841c16" stopOpacity=".63" />
+            <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="112" y2="542">
+              <stop stopColor="#fff5f4" />
+              <stop offset=".33" stopColor="#ff9188" />
+              <stop offset=".68" stopColor="#dc281e" />
+              <stop offset="1" stopColor="#a20d08" />
             </linearGradient>
           </defs>
-          <g fill={`url(#${gradient})`}>
-            <text className="hero-ak" x="0" y="353" textLength="602" lengthAdjust="spacingAndGlyphs">AK</text>
-            <path className="hero-cut" d="M810 345 1078 5h180l-268 340zm257 0 268-340h180l-268 340z" />
-            <text className="hero-name" x="2" y="552" textLength="1505" lengthAdjust="spacingAndGlyphs">ENTERPRISES</text>
-          </g>
+          <text className="hero-name" x="760" y="464" textAnchor="middle" textLength="1486" lengthAdjust="spacingAndGlyphs" fill={`url(#${gradient})`}>AK Enterprises</text>
         </svg>
       </div>
       <div className="hero-bottom gutter" data-enter>
