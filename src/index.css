@@ -175,7 +175,9 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
 .hero {
   position: relative;
   display: grid;
-  align-items: end;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: clamp(20px, 2.4svh, 36px);
+  padding-block: clamp(92px, 13.2svh, 156px) clamp(26px, 4.6svh, 58px);
   isolation: isolate;
   height: clamp(640px, 90svh, 1150px);
   overflow: clip;
@@ -220,15 +222,17 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
   background: linear-gradient(180deg, #7d120c80 0%, #7d120c61 44%, transparent 100%);
 }
 .hero-art {
-  position: absolute;
-  inset: clamp(92px, 13.2vh, 156px) var(--gutter) 0;
+  justify-self: center;
+  width: calc(94% - 2 * var(--gutter));
+  min-height: 0;
   pointer-events: none;
   transform: translateY(calc(var(--flow, 0%) * -0.57));
 }
 .hero-lettering {
+  display: block;
   width: 100%;
-  height: auto;
-  max-height: 64svh;
+  height: 100%;
+  max-height: 60svh;
   overflow: visible;
   font-family: var(--condensed);
   font-weight: 800;
@@ -256,9 +260,8 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
   position: relative;
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: start;
   gap: 24px;
-  padding-bottom: clamp(49px, 9vh, 120px);
   --hero-delay: 460ms;
 }
 .hero-bottom p { font-size: clamp(1.48rem, 2.55vw, 3.25rem); line-height: 1.02; letter-spacing: -0.062em; }
@@ -570,7 +573,7 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
 .footer-end > .inline-link { justify-self: end; }
 
 @media (max-width: 900px) {
-  .hero-art { top: clamp(105px, 18svh, 151px); }
+  .hero { padding-top: clamp(105px, 18svh, 151px); }
   .showcase-item { grid-template-columns: minmax(94px, 20%) minmax(0, 76%); gap: 8px; }
   .services-section { gap: 32px; }
   .contact-lead > p { margin-left: 15%; }
@@ -602,11 +605,11 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
   @keyframes menu-enter { from { opacity: 0; transform: translateY(-9px); } }
   .navigation a { min-height: 44px; padding-block: 13px; border-bottom: 1px solid #fff0ea27; }
   .navigation a:last-child { border-bottom: 0; }
-  .hero { min-height: 525px; height: min(85svh, 720px); }
-  .hero-art { top: clamp(125px, 27svh, 230px); }
-  .hero-lettering { width: 112%; max-width: none; margin-left: -6%; }
+  .hero { min-height: 525px; height: min(85svh, 720px); padding-top: 72px; }
+  .hero-art { align-self: center; width: 96%; }
+  .hero-lettering { height: auto; }
   .hero .current-field { inset: -10% -27% -10%; }
-  .hero-bottom { padding-bottom: clamp(33px, 8vh, 64px); gap: 12px; flex-wrap: wrap; }
+  .hero-bottom { gap: 12px; flex-wrap: wrap; }
   .hero-meta { justify-items: start; text-align: left; }
   .hero-bottom .inline-link { margin-top: 8px; }
   .hero-meta .shop-status { font-size: 0.64rem; }

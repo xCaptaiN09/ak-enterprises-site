@@ -122,7 +122,7 @@ function Hero() {
       <CurrentField />
       <h1 id="hero-title" className="sr-only">AK Enterprises</h1>
       <div className="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 1520 575" className="hero-lettering">
+        <svg viewBox="0 0 1520 575" preserveAspectRatio="xMidYMin meet" className="hero-lettering">
           <defs>
             <linearGradient id={gradient} x1="0" x2=".15" y1="0" y2="1">
               <stop stopColor="#fff4e8" stopOpacity=".94" />
