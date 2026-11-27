@@ -174,11 +174,6 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
 .inline-link:hover svg, .inline-link:focus-visible svg { transform: translate(3px, -2px); }
 
 .hero {
-  --field-top: #ff2619;
-  --field-middle: #ff1d10;
-  --field-lower: #ff0d02;
-  --field-edge: #c70b04;
-  --field-glow: #ff1a0d;
   position: relative;
   display: grid;
   grid-template-rows: auto auto;
@@ -229,7 +224,7 @@ a:hover .link-window > span, a:focus-visible .link-window > span { transform: tr
   z-index: -1;
   inset: 0 0 auto;
   height: clamp(97px, 14vh, 160px);
-  background: linear-gradient(180deg, #8211081f, transparent);
+  background: linear-gradient(180deg, #7d120c80 0%, #7d120c61 44%, transparent 100%);
 }
 .hero-art {
   justify-self: center;
